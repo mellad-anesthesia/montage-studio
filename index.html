@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>استوديو المونتاج — خطّط تعديل الفيديو على جهازك</title>
+<meta name="description" content="استوديو مونتاج يعمل داخل متصفحك: حمّل الفيديو من جهازك، حدّد المقاطع ثانية بثانية، وأضف تعديلاتك، وصدّر خطة تعديل جاهزة. لا يُرفع أي ملف إلى أي خادم.">
+<meta name="theme-color" content="#07080b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/plex-arabic-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="./" aria-label="استوديو المونتاج">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2.5" y="5" width="19" height="14" rx="3"></rect>
+        <path d="M7 5v14M17 5v14M2.5 12h4M17.5 12h4"></path>
+      </svg>
+    </span>
+    <span class="brand-text">
+      <b data-i18n="brand">استوديو المونتاج</b>
+      <small data-i18n="tagline">تخطيط التعديل — على جهازك</small>
+    </span>
+  </a>
+
+  <div class="topbar-actions">
+    <span class="pill pill-privacy">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="10" rx="2.5"></rect><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"></path></svg>
+      <span data-i18n="privacyPill">لا يُرفع أي ملف</span>
+    </span>
+    <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language">
+      <span id="langLabel">EN</span>
+    </button>
+    <button class="btn btn-ghost btn-sm" id="newProjectBtn" type="button" data-i18n="newProject" hidden>مشروع جديد</button>
+  </div>
+</header>
+
+<!-- ============ EMPTY / LANDING ============ -->
+<main class="landing" id="landing">
+  <div class="landing-inner">
+    <p class="eyebrow"><span class="dot"></span><span data-i18n="heroEyebrow">بدون رفع · بدون حساب · يعمل داخل المتصفح</span></p>
+    <h1 data-i18n="heroTitle">خطّط مونتاجك ثانية بثانية</h1>
+    <p class="lead" data-i18n="heroLead">حمّل مقطعك، شوفه على خط زمني بصور مصغّرة، حدّد من وين وين، وأضف تعديلاتك: قص، سرعة، تكبير، نص، كتم، موسيقى. بآخر شي تطلع خطة تعديل مرتّبة تنعطى للمحرّك.</p>
+
+    <div class="drop" id="dropZone" tabindex="0" role="button" aria-describedby="dropHint">
+      <div class="drop-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 16V4.5M12 4.5 7.5 9M12 4.5 16.5 9"></path>
+          <path d="M4 14.5v3A2.5 2.5 0 0 0 6.5 20h11a2.5 2.5 0 0 0 2.5-2.5v-3"></path>
+        </svg>
+      </div>
+      <p class="drop-title" data-i18n="dropTitle">اسحب الفيديو هنا</p>
+      <p class="drop-hint" id="dropHint" data-i18n="dropHint">MP4 · MOV · WebM — الملف يبقى على جهازك، ما ينرفع لأي مكان</p>
+      <div class="drop-actions">
+        <button class="btn btn-primary" id="pickBtn" type="button" data-i18n="pickFile">اختر فيديو من جهازك</button>
+        <button class="btn btn-soft" id="sampleBtn" type="button" data-i18n="trySample">جرّب مقطع تجريبي</button>
+      </div>
+      <input type="file" id="fileInput" accept="video/*" hidden>
+    </div>
+
+    <ul class="features">
+      <li>
+        <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6.5v5.2c0 4.3 3.1 7.6 7.5 9.3 4.4-1.7 7.5-5 7.5-9.3V6.5L12 3Z"></path><path d="m8.8 12 2.2 2.2 4.2-4.4"></path></svg></span>
+        <b data-i18n="f1t">خصوصية كاملة</b>
+        <span data-i18n="f1d">الفيديو يُقرأ من جهازك فقط. الصفحة ممنوعة من أي اتصال خارجي.</span>
+      </li>
+      <li>
+        <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5h4v5h-4zM9.5 7.5h4v7h-4zM15.5 10.5h4v5h-4z"></path><path d="M3 18.5h18"></path></svg></span>
+        <b data-i18n="f2t">خط زمني حقيقي</b>
+        <span data-i18n="f2d">صور مصغّرة من مقطعك، مؤشّر تسحبه، وتحديد بداية ونهاية.</span>
+      </li>
+      <li>
+        <span class="f-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19V5.5A1 1 0 0 1 7 4.5Z"></path><path d="M13.5 4.8V9h4.2M9 13h6M9 16.5h4"></path></svg></span>
+        <b data-i18n="f3t">خطة تعديل جاهزة</b>
+        <span data-i18n="f3d">قائمة عربية بأوقات القص، وملف JSON ينفّذه ffmpeg بعدها.</span>
+      </li>
+    </ul>
+
+    <p class="landing-note" data-i18n="heroNote">هذه الصفحة تخطّط التعديل فقط. الفيديو النهائي يُنتج بعدها بأمر واحد على جهازك.</p>
+  </div>
+</main>
+
+<!-- ============ EDITOR ============ -->
+<main class="editor" id="editor" hidden>
+
+  <!-- center: stage + transport + timeline -->
+  <section class="col col-center" aria-label="المعاينة والخط الزمني">
+    <div class="stage" id="stage">
+      <div class="stage-head">
+        <span class="stage-tag"><i></i><span data-i18n="preview">المعاينة</span></span>
+        <span class="stage-tc" id="stageTc" dir="ltr">00:00.0</span>
+      </div>
+      <div class="stage-inner">
+      <div class="stage-frame" id="stageFrame">
+        <video id="video" playsinline preload="metadata"></video>
+        <div class="video-zoom" id="videoZoom"><video id="videoZoomSrc" playsinline muted preload="auto"></video></div>
+        <div class="overlay-text" id="overlayText" hidden></div>
+        <div class="stage-badge" id="stageBadge" hidden></div>
+        <div class="stage-meta" id="stageMeta">—</div>
+        <div class="stage-loading" id="stageLoading">
+          <span class="spinner" aria-hidden="true"></span>
+          <span data-i18n="readingVideo">جاري قراءة الفيديو…</span>
+        </div>
+      </div>
+      </div>
+
+      <div class="transport">
+        <button class="icon-btn icon-btn-lg" id="playBtn" type="button" aria-label="تشغيل">
+          <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.52.85l10.2-6.8a1 1 0 0 0 0-1.7L9.52 4.35A1 1 0 0 0 8 5.2Z"/></svg>
+          <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.2"/></svg>
+        </button>
+        <div class="time-read" dir="ltr"><span id="curTime">00:00.0</span><span class="time-sep">/</span><span class="time-dur" id="durTime">00:00.0</span></div>
+        <div class="transport-spacer"></div>
+        <label class="switch" title="معاينة التعديلات أثناء التشغيل">
+          <input type="checkbox" id="previewToggle" checked>
+          <span class="switch-track" aria-hidden="true"></span>
+          <span class="switch-label" data-i18n="previewEdits">معاينة التعديلات</span>
+        </label>
+        <button class="icon-btn" id="toStartBtn" type="button" aria-label="البداية">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6v12L9 12z" fill="currentColor" stroke="none"></path><path d="M6 5.5v13"></path></svg>
+        </button>
+    </div>
+
+    </div>
+
+  </section>
+
+  <!-- right: project + edits + export -->
+  <aside class="col col-side" aria-label="المشروع والتعديلات">
+    <div class="card project-card">
+      <div class="proj-head">
+        <span class="proj-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"></rect><path d="M6 9.5h5M6 13h8"></path><circle cx="17.5" cy="13" r="1.4"></circle></svg>
+        </span>
+        <div class="proj-title">
+          <b id="projName">—</b>
+          <small data-i18n="localFile">ملف محلي — لا يُرفع</small>
+        </div>
+      </div>
+      <dl class="proj-stats">
+        <div><dt data-i18n="duration">المدة</dt><dd id="statDur">—</dd></div>
+        <div><dt data-i18n="resolution">الدقة</dt><dd id="statRes">—</dd></div>
+        <div><dt data-i18n="size">الحجم</dt><dd id="statSize">—</dd></div>
+        <div><dt data-i18n="editsCount">التعديلات</dt><dd id="statEdits">0</dd></div>
+      </dl>
+    </div>
+
+    <div class="card edits-card">
+      <header class="card-head">
+        <h2 data-i18n="edits">التعديلات</h2>
+        <span class="count-badge" id="editCount">0</span>
+      </header>
+      <div class="edits-empty" id="editsEmpty">
+        <p data-i18n="noEdits">ماكو تعديلات بعد.</p>
+        <small data-i18n="noEditsHint">حدّد مقطعًا من الخط الزمني، اختار نوع التعديل، واضغط «أضف التعديل».</small>
+      </div>
+      <ol class="edit-list" id="editList"></ol>
+    </div>
+
+  </aside>
+
+  <!-- left: add edit -->
+  <aside class="col col-inspector" aria-label="إضافة تعديل">
+    <div class="card add-card">
+      <header class="card-head">
+        <h2 data-i18n="addEdit">إضافة تعديل</h2>
+        <span class="sel-chip" id="selChip" dir="ltr">—</span>
+      </header>
+
+      <div class="types" id="typeChips" role="tablist">
+        <button class="type" data-type="cut" type="button" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="17.5" r="2.5"></circle><circle cx="6.5" cy="6.5" r="2.5"></circle><path d="M8.7 8.3 19 18M8.7 15.7 19 6"></path></svg>
+          <span data-i18n="cut">قص</span>
+        </button>
+        <button class="type" data-type="speed" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"></path><path d="M12 16 16 9.5"></path><circle cx="12" cy="16" r="1.3" fill="currentColor" stroke="none"></circle></svg>
+          <span data-i18n="speed">سرعة</span>
+        </button>
+        <button class="type" data-type="zoom" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4.2-4.2M11 8.5v5M8.5 11h5"></path></svg>
+          <span data-i18n="zoom">تكبير</span>
+        </button>
+        <button class="type" data-type="text" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6.5V5h14v1.5M12 5v14M9 19h6"></path></svg>
+          <span data-i18n="text">نص</span>
+        </button>
+        <button class="type" data-type="mute" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3L12 5.5v13L7 14.5H4z"></path><path d="M16 9.5l5 5M21 9.5l-5 5"></path></svg>
+          <span data-i18n="mute">كتم</span>
+        </button>
+        <button class="type" data-type="music" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="17.5" r="2.5"></circle><circle cx="17.5" cy="15.5" r="2.5"></circle><path d="M9.5 17.5V7l10.5-2v10.5"></path></svg>
+          <span data-i18n="music">موسيقى</span>
+        </button>
+      </div>
+
+      <div class="params" id="params"></div>
+
+      <button class="btn btn-primary btn-block" id="addBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"></path></svg>
+        <span data-i18n="add">أضف التعديل</span>
+      </button>
+      <p class="hint" id="addHint" data-i18n="needSel">حدّد مقطعًا على الخط الزمني أولًا.</p>
+    </div>
+  </aside>
+  <section class="col col-timeline" aria-label="الخط الزمني">
+    <div class="timeline-card">
+      <div class="tl-head">
+        <span class="tl-title" data-i18n="timeline">الخط الزمني</span>
+        <span class="tl-sel" id="selReadout">—</span>
+        <span class="tl-hint" id="tlHint" data-i18n="tlHint">اسحب على الشريط لتحديد مقطع</span>
+      </div>
+
+      <div class="tl-body" id="tlBody">
+        <div class="tl-ruler" id="ruler"></div>
+        <div class="tl-markers" id="markers"></div>
+        <div class="tl-thumbs" id="thumbs"></div>
+        <div class="tl-dim" id="tlDim"></div>
+        <div class="tl-lane" id="selLane" data-role="sel-lane">
+          <div class="sel-band" id="selBand" data-role="sel-band" hidden>
+            <span class="sel-handle h-start" data-role="sel-start" title="بداية التحديد"><i></i></span>
+            <span class="sel-handle h-end" data-role="sel-end" title="نهاية التحديد"><i></i></span>
+          </div>
+        </div>
+        <div class="playhead" id="playhead" data-role="playhead">
+          <span class="ph-grab"></span>
+          <span class="ph-line"></span>
+        </div>
+      </div>
+
+      <div class="tl-foot">
+        <span class="tl-foot-hint"><kbd>Space</kbd> <span data-i18n="kPlay">تشغيل</span> · <kbd>←</kbd><kbd>→</kbd> <span data-i18n="kSeek">ثانية</span> · <kbd>I</kbd><kbd>O</kbd> <span data-i18n="kRange">بداية/نهاية</span></span>
+        <button class="link-btn" id="clearSelBtn" type="button" data-i18n="clearSel">إلغاء التحديد</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="col col-export" aria-label="خطة التعديل">
+    <div class="card export-card">
+      <header class="card-head">
+        <h2 data-i18n="exportTitle">خطة التعديل</h2>
+      </header>
+      <p class="export-lead" data-i18n="exportLead">نفس التعديلات بصيغة مقروءة وملف JSON ينفّذه ffmpeg.</p>
+      <div class="export-actions">
+        <button class="btn btn-primary btn-sm" id="dlJsonBtn" type="button" data-i18n="downloadJson">تنزيل JSON</button>
+        <button class="btn btn-soft btn-sm" id="dlTxtBtn" type="button" data-i18n="downloadTxt">تنزيل القائمة</button>
+        <button class="btn btn-ghost btn-sm" id="copyBtn" type="button" data-i18n="copyPlan">نسخ</button>
+      </div>
+      <div class="plan-preview" id="planPreview"></div>
+      <p class="honest" data-i18n="honest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8h.01M11 12h1v4h1"></path></svg>
+        <span>الصفحة تخطّط التعديل فقط. الفيديو النهائي يُنتج بعدها بأمر ffmpeg — ما ينقصّ هنا ولا ينحفظ أي نسخة من فيديوك.</span>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="foot" id="foot">
+  <span data-i18n="footNote">استوديو المونتاج — أداة تعمل بالكامل داخل متصفحك. لا حساب، ولا رفع، ولا تتبّع.</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
